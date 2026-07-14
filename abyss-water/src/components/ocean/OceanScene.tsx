@@ -1,5 +1,6 @@
 "use client";
-
+import CameraRig from "../camera/CameraRig";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Environment } from "@react-three/drei";
 import World from "../world/World";
@@ -39,6 +40,25 @@ export default function OceanScene() {
 
       {/* World */}
       <World />
+      <EffectComposer>
+  <Bloom
+    intensity={0.8}
+    luminanceThreshold={0.2}
+    mipmapBlur
+  />
+</EffectComposer>
+
+<World />
+
+<CameraRig />
+
+<EffectComposer>
+  <Bloom
+    intensity={0.8}
+    luminanceThreshold={0.2}
+    mipmapBlur
+  />
+</EffectComposer>
 
       {/* Temporary Controls */}
       <OrbitControls />

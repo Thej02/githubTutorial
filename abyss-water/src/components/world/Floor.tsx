@@ -7,8 +7,9 @@ export default function Floor() {
       <planeGeometry args={[200, 200]} />
 
       <meshStandardMaterial
-        color="#05233c"
-        roughness={1}
+        color="#03233d"
+        metalness={0.15}
+        roughness={0.95}
       />
     </mesh>
   );
